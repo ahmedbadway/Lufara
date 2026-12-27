@@ -40,6 +40,6 @@
     "name": "Nombre",
     "email_field": "Correo electrónico",
     "message": "Mensaje",
-    "send": "Enviar"
+    "send": "Enviar por WhatsApp"
   }
 }

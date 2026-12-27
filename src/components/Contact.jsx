@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
-const WHATSAPP_URL = 'https://wa.me/201111111111'
+const WHATSAPP_URL = 'https://wa.me/201552886293'
 const EMAIL = 'hoshos@lufara.com'
 
 function ContactItem({ icon, label, value, href }) {
@@ -46,9 +46,8 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Lufara — ${name}`)
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
-    window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_self')
+    const text = encodeURIComponent(`Lufara\n${name} (${email})\n\n${message}`)
+    window.open(`${WHATSAPP_URL}?text=${text}`, '_blank', 'noopener')
   }
 
   const inputClass =
@@ -88,7 +87,7 @@ export default function Contact() {
               <ContactItem
                 icon="📱"
                 label={t('contact.whatsapp')}
-                value="01111111111"
+                value="01552886293"
                 href={WHATSAPP_URL}
               />
               <ContactItem
@@ -119,6 +118,7 @@ export default function Contact() {
               type="text"
               required
               placeholder={t('contact.name')}
+              maxLength={80}
               value={name}
               onChange={(e) => setName(e.target.value)}
               className={inputClass}
@@ -127,6 +127,7 @@ export default function Contact() {
               type="email"
               required
               placeholder={t('contact.email_field')}
+              maxLength={120}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className={inputClass}
@@ -135,6 +136,7 @@ export default function Contact() {
               required
               rows={5}
               placeholder={t('contact.message')}
+              maxLength={1000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className={`${inputClass} resize-none`}
