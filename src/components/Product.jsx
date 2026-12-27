@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 
-const WHATSAPP_URL = 'https://wa.me/201111111111'
+const WHATSAPP_URL = 'https://wa.me/201552886293'
 
 const cardVariants = {
   hidden: { opacity: 0, y: 60 },
